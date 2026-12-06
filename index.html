@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una sorpresa para ti 🎁</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" id="bg"></div>
+<canvas id="fx"></canvas>
+<div id="balloons"></div>
+
+<main class="viewport">
+  <div class="stage" id="stage">
+
+    <h1 class="title" id="title">
+      <small>¡Feliz cumpleaños!</small>
+      <span id="nombre">Michelle</span>
+    </h1>
+    <p class="intro" id="intro">Hay una sorpresa para ti,<br><b id="nombre2">Michelle</b> 💖</p>
+
+    <div class="bubble" id="bubble"><span id="bubbleText"></span></div>
+
+    <svg class="teddy" id="teddy" viewBox="0 0 200 240" aria-label="Mapache">
+      <defs><clipPath id="headClip"><ellipse cx="100" cy="98" rx="70" ry="52"/></clipPath></defs>
+      <g class="t-body" stroke="#1d1d22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <ellipse cx="100" cy="200" rx="48" ry="50" fill="#6e6e77"/>
+        <ellipse cx="100" cy="204" rx="27" ry="36" fill="#fff" stroke="none"/>
+        <ellipse class="arm-l" cx="40" cy="156" rx="17" ry="27" fill="#6e6e77" transform="rotate(32 40 156)"/>
+        <g class="arm-r"><ellipse cx="160" cy="156" rx="17" ry="27" fill="#6e6e77" transform="rotate(-32 160 156)"/></g>
+      </g>
+      <g class="t-head" stroke="#1d1d22" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M40 78C26 44 36 20 54 18C76 24 90 40 94 56Z" fill="#6e6e77"/>
+        <path d="M160 78C174 44 164 20 146 18C124 24 110 40 106 56Z" fill="#6e6e77"/>
+        <path d="M46 62C40 44 44 34 53 32C62 36 70 44 74 52Z" fill="#fff" stroke="none"/>
+        <path d="M154 62C160 44 156 34 147 32C138 36 130 44 126 52Z" fill="#fff" stroke="none"/>
+        <ellipse cx="100" cy="98" rx="70" ry="52" fill="#7d7d87"/>
+        <g clip-path="url(#headClip)" stroke="none">
+          <ellipse cx="100" cy="118" rx="68" ry="42" fill="#fff"/>
+          <ellipse cx="100" cy="64" rx="8" ry="16" fill="#fff"/>
+        </g>
+        <ellipse cx="100" cy="98" rx="70" ry="52" fill="none"/>
+        <g fill="#2a2a31" stroke="none">
+          <ellipse cx="68" cy="102" rx="25" ry="21" transform="rotate(-10 68 102)"/>
+          <ellipse cx="132" cy="102" rx="25" ry="21" transform="rotate(10 132 102)"/>
+        </g>
+        <g class="eyes" stroke="none">
+          <circle cx="70" cy="102" r="12" fill="#0c0c10"/><circle cx="130" cy="102" r="12" fill="#0c0c10"/>
+          <circle cx="75" cy="97" r="4.5" fill="#fff"/><circle cx="135" cy="97" r="4.5" fill="#fff"/>
+          <circle cx="66" cy="108" r="2.2" fill="#fff"/><circle cx="126" cy="108" r="2.2" fill="#fff"/>
+        </g>
+        <circle cx="46" cy="124" r="8" fill="#ff8fb0" opacity=".6" stroke="none"/><circle cx="154" cy="124" r="8" fill="#ff8fb0" opacity=".6" stroke="none"/>
+        <ellipse cx="100" cy="114" rx="7" ry="5" fill="#0c0c10" stroke="none"/>
+        <path d="M88 122Q100 142 112 122Z" fill="#ff7a98" stroke-width="3.5"/>
+        <path d="M100 119v4" stroke-width="3"/>
+        <g transform="translate(0 6) rotate(-10 100 40)" stroke-width="3">
+          <path d="M84 44L100 4l16 40z" fill="#ff6f9c"/>
+          <path d="M88 34h24M92 24h16" stroke="#fff" opacity=".85"/>
+          <circle cx="100" cy="4" r="6" fill="#ffd54f"/>
+        </g>
+      </g>
+    </svg>
+
+    <button class="gift" id="gift" aria-label="Abrir el regalo">
+      <span class="lid" id="lid"></span>
+      <span class="box"></span>
+      <svg class="bow2" viewBox="0 0 120 96" aria-hidden="true">
+        <defs>
+          <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset=".55" stop-color="#ffc83d"/><stop offset="1" stop-color="#f2a100"/></linearGradient>
+        </defs>
+        <g class="tails" stroke="#d58f00" stroke-width="2" stroke-linejoin="round">
+          <path class="tail tl" d="M58 50L30 90l17-4 8 8z" fill="url(#gold)"/>
+          <path class="tail tr" d="M62 50l28 40-17-4-8 8z" fill="url(#gold)"/>
+        </g>
+        <g class="loops" stroke="#d58f00" stroke-width="2" stroke-linejoin="round">
+          <g class="lp lpl"><path d="M60 48C34 6 2 10 6 38c3 22 36 22 54 10z" fill="url(#gold)"/><path d="M52 44C36 22 18 20 16 34c0 10 20 14 36 10z" fill="#ffd966" stroke="none" opacity=".8"/></g>
+          <g class="lp lpr"><path d="M60 48C86 6 118 10 114 38c-3 22-36 22-54 10z" fill="url(#gold)"/><path d="M68 44C84 22 102 20 104 34c0 10-20 14-36 10z" fill="#ffd966" stroke="none" opacity=".8"/></g>
+        </g>
+        <ellipse cx="60" cy="48" rx="12" ry="13" fill="url(#gold)" stroke="#d58f00" stroke-width="2"/>
+        <ellipse cx="57" cy="44" rx="4" ry="5" fill="#fff" opacity=".55"/>
+      </svg>
+    </button>
+    <p class="tap" id="tap">Toca el regalo 🎁</p>
+
+    <div class="actions" id="actions">
+      <button class="btn" id="btnCarta" hidden>💌 Mi carta</button>
+      <button class="btn alt" id="btnPastel">🎂 Pide un deseo</button>
+    </div>
+  </div>
+</main>
+
+<!-- Carta -->
+<div class="overlay" id="cartaOv">
+  <div class="paper">
+    <button class="close" data-close>✕</button>
+    <div id="cartaTxt"></div>
+  </div>
+</div>
+
+<!-- Pastel -->
+<div class="overlay" id="pastelOv">
+  <div class="cake-wrap">
+    <button class="close" data-close>✕</button>
+    <p class="cake-hint" id="cakeHint">Pide un deseo y toca las velitas para apagarlas 🕯️</p>
+    <div class="cake">
+      <div class="candles"><i class="c"><u></u></i><i class="c"><u></u></i><i class="c"><u></u></i></div>
+      <div class="l l1"></div><div class="l l2"></div><div class="l l3"></div><div class="plate"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Manifestando -->
+<div class="overlay" id="manifOv">
+  <div class="manif">
+    <div class="sticker"><img src="manifiesto.png" alt=""></div>
+    <p id="manifTxt"></p>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
